@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Historical Timeline Builder</title>
+    <meta name="description" content="Build historical timelines from web research and export clean JSON." />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <section class="hero">
+        <div class="eyebrow">Historical Timeline Builder</div>
+        <h1>Turn a historical topic into a sourced timeline.</h1>
+        <p>
+          Enter a topic. The app researches Wikipedia, extracts dated events, sorts them chronologically,
+          and gives you a readable timeline plus clean JSON.
+        </p>
+      </section>
+
+      <section class="composer">
+        <form id="timelineForm">
+          <label for="topic">Topic</label>
+          <div class="searchRow">
+            <input id="topic" name="topic" required autocomplete="off" spellcheck="false" placeholder="Example: Battle of Stalingrad, Roman Empire, Cold War" />
+            <select id="maxEvents" name="maxEvents" aria-label="Maximum events">
+              <option value="12">12 events</option>
+              <option value="18" selected>18 events</option>
+              <option value="25">25 events</option>
+              <option value="35">35 events</option>
+            </select>
+            <button id="submitButton" type="submit">Build timeline</button>
+          </div>
+        </form>
+
+        <div class="chips" aria-label="Example topics">
+          <button type="button" data-topic="World War II">World War II</button>
+          <button type="button" data-topic="French Revolution">French Revolution</button>
+          <button type="button" data-topic="Apollo program">Apollo program</button>
+          <button type="button" data-topic="Mughal Empire">Mughal Empire</button>
+        </div>
+      </section>
+
+      <section id="status" class="status hidden"></section>
+
+      <section id="empty" class="empty">
+        <div class="mark">⌛</div>
+        <h2>No timeline yet</h2>
+        <p>Try a specific historical subject first. Specific topics usually produce cleaner timelines than vague ones.</p>
+      </section>
+
+      <section id="results" class="results hidden">
+        <div class="summaryCard">
+          <div>
+            <span class="small">Topic</span>
+            <h2 id="resultTopic"></h2>
+            <p id="resultMeta"></p>
+          </div>
+          <div class="actions">
+            <button id="copyJson" type="button">Copy JSON</button>
+            <button id="downloadJson" type="button">Download JSON</button>
+          </div>
+        </div>
+
+        <div class="layout">
+          <section class="timelinePanel">
+            <div class="panelHeader">
+              <h3>Timeline</h3>
+              <span id="eventCount" class="pill"></span>
+            </div>
+            <div id="timeline" class="timeline"></div>
+          </section>
+
+          <aside class="sidePanel">
+            <div class="panelHeader">
+              <h3>Sources</h3>
+              <span id="sourceCount" class="pill"></span>
+            </div>
+            <div id="sources" class="sources"></div>
+
+            <div class="panelHeader jsonHeader">
+              <h3>JSON</h3>
+              <span class="pill">raw</span>
+            </div>
+            <pre id="jsonOutput" class="jsonOutput"></pre>
+          </aside>
+        </div>
+      </section>
+    </main>
+
+    <script src="/app.js" type="module"></script>
+  </body>
+</html>

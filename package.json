@@ -1,0 +1,15 @@
+{
+  "name": "historical-timeline-builder",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A deployable historical event timeline builder that researches Wikipedia and returns structured JSON.",
+  "type": "module",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js",
+    "check": "node --check server.js"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
